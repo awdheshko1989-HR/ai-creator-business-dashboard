@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: ai-creator-business-dashboard
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: unzip -o app-source.zip -d . && pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: creator-dashboard-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DASHBOARD_DB
+        value: /var/data/business.db
+      - key: BUSINESS_TIMEZONE
+        value: Asia/Kolkata
+      - key: WINDSOR_FACEBOOK_ACCOUNT_ID
+        value: "1468269943039661"
+      - key: WINDSOR_INSTAGRAM_ACCOUNT_ID
+        value: "17841465407361144"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DASHBOARD_SECRET
+        generateValue: true
+      - key: WINDSOR_API_KEY
+        sync: false
