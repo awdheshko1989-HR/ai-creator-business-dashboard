@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     region: singapore
-    buildCommand: python -c "import zipfile; zipfile.ZipFile('AI_Creator_Business_Dashboard_Free_Postgres.zip').extractall('.')" && pip install -r requirements.txt
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('AI_Creator_Business_Dashboard_Free_Postgres.zip').extractall('.'); p='requirements.txt'; s=open(p).read(); open(p,'w').write(s.removesuffix(chr(92)+'n'))" && pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
