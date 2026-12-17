@@ -2,22 +2,16 @@ services:
   - type: web
     name: ai-creator-business-dashboard
     runtime: python
-    plan: starter
+    plan: free
     region: singapore
-    buildCommand: python -c "import zipfile; zipfile.ZipFile('AI_Creator_Business_Dashboard_Render_Deployment.zip').extractall('.')" && pip install -r requirements.txt
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('AI_Creator_Business_Dashboard_Free_Postgres.zip').extractall('.')" && pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
-    disk:
-      name: creator-dashboard-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: APP_ENV
         value: production
       - key: COOKIE_SECURE
         value: "true"
-      - key: DASHBOARD_DB
-        value: /var/data/business.db
       - key: BUSINESS_TIMEZONE
         value: Asia/Kolkata
       - key: WINDSOR_FACEBOOK_ACCOUNT_ID
@@ -30,5 +24,7 @@ services:
         sync: false
       - key: DASHBOARD_SECRET
         generateValue: true
+      - key: DATABASE_URL
+        sync: false
       - key: WINDSOR_API_KEY
         sync: false
