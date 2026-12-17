@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: starter
     region: singapore
-    buildCommand: unzip -o app-source.zip -d . && pip install -r requirements.txt
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('AI_Creator_Business_Dashboard_Render_Deployment.zip').extractall('.')" && pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     disk:
